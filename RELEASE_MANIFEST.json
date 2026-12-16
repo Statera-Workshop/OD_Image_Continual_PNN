@@ -1,0 +1,11 @@
+{
+  "tag": "v1.0",
+  "assets": [
+    {
+      "file": "p2x_pnn_v2_model.pth",
+      "run": "p2x_pnn_v2",
+      "sha256": "bab59248be4799706e771778c4012234f1ee0186896eb68bf7a4f5128d665c2e",
+      "bytes": 117062482
+    }
+  ]
+}
