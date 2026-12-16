@@ -8,11 +8,11 @@ Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Worki
 
 | item | function (Taxonomy v0.8) | learning paradigm | evidence_level | S verdict (seed 777) | value |
 |---|---|---|---|---|---|
-| ProgressiveNeuralNetworks | M01 perception.detection | supervised (continual) | from_scratch | pass | 0.240 (1 seed) |
+| ProgressiveNeuralNetworks | M01 perception.detection | supervised (continual) | from_scratch | pass | 0.238 mean over 3 seeds (range 0.231 - 0.242) |
 
 ## Method
 
-Column 1 = frozen stage-A model; column 2 = new ResNet-18 trunk with lateral 1x1 adapters from every column-1 stage, trained on the letters. Old-class heat maps come from column 1, so they cannot be forgotten. Column 2 starts from scratch (20 epochs), so the new classes reach a lower mAP50 than fine-tuning the whole stage-A model (0.165 vs 0.615): the price of zero forgetting. v1 (new-class mAP50 0.023) had a PreciseBN bug, fixed in this release.
+Column 1 = frozen stage-A model; column 2 = new ResNet-18 trunk with lateral 1x1 adapters from every column-1 stage, trained on the letters. Old-class heat maps come from column 1, so they cannot be forgotten.
 
 Paper: Rusu et al., Progressive Neural Networks (arXiv:1606.04671)
 
@@ -21,6 +21,8 @@ Paper: Rusu et al., Progressive Neural Networks (arXiv:1606.04671)
 | run | seed | S verdict | metric | value | loss first 10 % -> last 10 % | GPU-h | details |
 |---|---|---|---|---|---|---|---|
 | p2x_pnn_v2 | 777 | pass | mAP50_FL36_36cls | 0.240 | 12.893 -> 1.466 | 0.78 | map50_old=0.435, map50_new=0.165, forgetting=-0.000, sec_per_epoch=138.500, peak_vram_gb=1.230 |
+| p2x_pnn_s778 | 778 | pass | mAP50_FL36_36cls | 0.231 | 15.318 -> 1.440 | 0.79 | map50_old=0.391, map50_new=0.170, forgetting=-0.000, sec_per_epoch=139.500, peak_vram_gb=1.230 |
+| p2x_pnn_s779 | 779 | pass | mAP50_FL36_36cls | 0.242 | 13.982 -> 1.436 | 0.79 | map50_old=0.367, map50_new=0.194, forgetting=-0.000, sec_per_epoch=139.500, peak_vram_gb=1.230 |
 
 Reference - stage A (Fashion 0-9):
 
@@ -29,6 +31,7 @@ Reference - stage A (Fashion 0-9):
 | cl_a_fashion | 777 | pass | mAP50_old10 | 0.435 | 36.068 -> 1.084 | 0.55 | map50_old=0.435, sec_per_epoch=97.400, peak_vram_gb=0.840 |
 | cl_a_fashion_s778 | 778 | pass | mAP50_old10 | 0.392 | 37.831 -> 1.067 | 0.54 | map50_old=0.392, sec_per_epoch=97.000, peak_vram_gb=0.840 |
 | cl_a_fashion_s779 | 779 | pass | mAP50_old10 | 0.366 | 35.419 -> 1.127 | 0.54 | map50_old=0.366, sec_per_epoch=95.900, peak_vram_gb=0.840 |
+| cl_a_fashion_s780 | 780 | pass | mAP50_old10 | 0.434 | 35.049 -> 1.124 | 0.57 | map50_old=0.434, sec_per_epoch=102.000, peak_vram_gb=0.840 |
 
 Reference - plain fine-tuning:
 
@@ -37,6 +40,7 @@ Reference - plain fine-tuning:
 | cl_b_ft | 777 | pass | mAP50_FL36_36cls | 0.444 | 2.451 -> 0.912 | 0.56 | map50_old=0.000, map50_new=0.615, forgetting=0.435, sec_per_epoch=99.100, peak_vram_gb=0.840 |
 | cl_b_ft_s778 | 778 | pass | mAP50_FL36_36cls | 0.464 | 2.405 -> 0.888 | 0.55 | map50_old=0.000, map50_new=0.643, forgetting=0.392, sec_per_epoch=97.100, peak_vram_gb=0.840 |
 | cl_b_ft_s779 | 779 | pass | mAP50_FL36_36cls | 0.444 | 2.369 -> 0.941 | 0.55 | map50_old=0.000, map50_new=0.615, forgetting=0.366, sec_per_epoch=97.100, peak_vram_gb=0.840 |
+| cl_b_ft_s780 | 780 | pass | mAP50_FL36_36cls | 0.470 | 2.276 -> 0.918 | 0.58 | map50_old=0.000, map50_new=0.651, forgetting=0.434, sec_per_epoch=102.400, peak_vram_gb=0.840 |
 
 S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x the first 10 % (1.05 for a fine-tune that starts from a converged model, 0.95-1.0 for adaptation); value >= the job's minimum (stored in `results/<run>/result.json`). `loss.jsonl` holds every step.
 
@@ -49,7 +53,7 @@ S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x 
 ## Reproduce
 
 ```bash
-git clone https://github.com/Statera-Workshop/OD_Image_1-Stage_CenterNet od_repo && git -C od_repo checkout f323948
+git clone https://github.com/Statera-Workshop/OD_Image_1-Stage_CenterNet od_repo && git -C od_repo checkout f323948   # FL36 generator + detector code
 export P2_ROOT=$PWD/p2 P2_OD_REPO=$PWD/od_repo   # FL36: generate with od_repo/data_processing_fl36.py into $P2_ROOT/datasets
 cd code && python data_prep.py fl36c && python data_prep.py semseg   # derived FL36-C / FL36_SemSeg
 python p2_extra.py --method pnn --name p2x_pnn_v2 --epochs 20 --lr 0.0001 --init $P2_ROOT/results/cl_a_fashion/model.pth
