@@ -8,7 +8,7 @@ Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Worki
 
 | item | function (Taxonomy v0.8) | learning paradigm | evidence_level | S verdict (seed 777) | value |
 |---|---|---|---|---|---|
-| ProgressiveNeuralNetworks | M01 perception.detection | supervised (continual) | from_scratch | pass | 0.238 mean over 3 seeds (range 0.231 - 0.242) |
+| ProgressiveNeuralNetworks | M01 perception.detection | supervised (continual) | from_scratch | pass | 0.242 mean over 4 seeds (range 0.231 - 0.255) |
 
 ## Method
 
@@ -23,6 +23,7 @@ Paper: Rusu et al., Progressive Neural Networks (arXiv:1606.04671)
 | p2x_pnn_v2 | 777 | pass | mAP50_FL36_36cls | 0.240 | 12.893 -> 1.466 | 0.78 | map50_old=0.435, map50_new=0.165, forgetting=-0.000, sec_per_epoch=138.500, peak_vram_gb=1.230 |
 | p2x_pnn_s778 | 778 | pass | mAP50_FL36_36cls | 0.231 | 15.318 -> 1.440 | 0.79 | map50_old=0.391, map50_new=0.170, forgetting=-0.000, sec_per_epoch=139.500, peak_vram_gb=1.230 |
 | p2x_pnn_s779 | 779 | pass | mAP50_FL36_36cls | 0.242 | 13.982 -> 1.436 | 0.79 | map50_old=0.367, map50_new=0.194, forgetting=-0.000, sec_per_epoch=139.500, peak_vram_gb=1.230 |
+| p2x_pnn_s780 | 780 | pass | mAP50_FL36_36cls | 0.255 | 13.781 -> 1.441 | 0.79 | map50_old=0.433, map50_new=0.186, forgetting=0.001, sec_per_epoch=139.900, peak_vram_gb=1.230 |
 
 Reference - stage A (Fashion 0-9):
 
