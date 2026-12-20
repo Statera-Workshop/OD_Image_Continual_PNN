@@ -2,13 +2,13 @@
 
 **Phase 2 item `ProgressiveNeuralNetworks` - S-verification (works + converges on simple data) on FashionLetters36**
 
-Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Working Group. This repository is at the **S level**: one setting, no tuning, seed 777 (other seeds where listed). It shows that the method runs and converges on the controlled FL36 data; it is not a benchmark, and differences smaller than the seed spread below are not evidence. The detailed verification (D) is added later.
+Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Working Group. This repository is at the **S level**: one setting, no tuning, seed 777 (other seeds where listed). It shows that the method runs and converges on the controlled data named above; it is not a benchmark, and differences smaller than the seed spread below are not evidence. The detailed verification (D) is added later.
 
 ## Status
 
 | item | function (Taxonomy v0.8) | learning paradigm | evidence_level | S verdict (seed 777) | value |
 |---|---|---|---|---|---|
-| ProgressiveNeuralNetworks | M01 perception.detection | supervised (continual) | from_scratch | pass | 0.242 mean over 4 seeds (range 0.231 - 0.255) |
+| ProgressiveNeuralNetworks | M01 perception.detection | supervised (continual) | from_scratch | pass | 0.279 mean over 6 seeds (range 0.231 - 0.356) |
 
 ## Method
 
@@ -24,6 +24,8 @@ Paper: Rusu et al., Progressive Neural Networks (arXiv:1606.04671)
 | p2x_pnn_s778 | 778 | pass | mAP50_FL36_36cls | 0.231 | 15.318 -> 1.440 | 0.79 | map50_old=0.391, map50_new=0.170, forgetting=-0.000, sec_per_epoch=139.500, peak_vram_gb=1.230 |
 | p2x_pnn_s779 | 779 | pass | mAP50_FL36_36cls | 0.242 | 13.982 -> 1.436 | 0.79 | map50_old=0.367, map50_new=0.194, forgetting=-0.000, sec_per_epoch=139.500, peak_vram_gb=1.230 |
 | p2x_pnn_s780 | 780 | pass | mAP50_FL36_36cls | 0.255 | 13.781 -> 1.441 | 0.79 | map50_old=0.433, map50_new=0.186, forgetting=0.001, sec_per_epoch=139.900, peak_vram_gb=1.230 |
+| p2x_pnn_s781 | 781 | pass | mAP50_FL36_36cls | 0.356 | 13.847 -> 1.344 | 0.78 | map50_old=0.434, map50_new=0.326, forgetting=-0.000, sec_per_epoch=137.600, peak_vram_gb=1.230 |
+| p2x_pnn_s782 | 782 | pass | mAP50_FL36_36cls | 0.347 | 13.134 -> 1.336 | 0.78 | map50_old=0.483, map50_new=0.295, forgetting=0.000, sec_per_epoch=137.700, peak_vram_gb=1.230 |
 
 Reference - stage A (Fashion 0-9):
 
@@ -33,6 +35,8 @@ Reference - stage A (Fashion 0-9):
 | cl_a_fashion_s778 | 778 | pass | mAP50_old10 | 0.392 | 37.831 -> 1.067 | 0.54 | map50_old=0.392, sec_per_epoch=97.000, peak_vram_gb=0.840 |
 | cl_a_fashion_s779 | 779 | pass | mAP50_old10 | 0.366 | 35.419 -> 1.127 | 0.54 | map50_old=0.366, sec_per_epoch=95.900, peak_vram_gb=0.840 |
 | cl_a_fashion_s780 | 780 | pass | mAP50_old10 | 0.434 | 35.049 -> 1.124 | 0.57 | map50_old=0.434, sec_per_epoch=102.000, peak_vram_gb=0.840 |
+| cl_a_fashion_s781 | 781 | pass | mAP50_old10 | 0.434 | 36.920 -> 1.065 | 0.56 | map50_old=0.434, sec_per_epoch=100.800, peak_vram_gb=0.840 |
+| cl_a_fashion_s782 | 782 | pass | mAP50_old10 | 0.483 | 35.902 -> 1.088 | 0.56 | map50_old=0.483, sec_per_epoch=100.700, peak_vram_gb=0.840 |
 
 Reference - plain fine-tuning:
 
@@ -42,6 +46,8 @@ Reference - plain fine-tuning:
 | cl_b_ft_s778 | 778 | pass | mAP50_FL36_36cls | 0.464 | 2.405 -> 0.888 | 0.55 | map50_old=0.000, map50_new=0.643, forgetting=0.392, sec_per_epoch=97.100, peak_vram_gb=0.840 |
 | cl_b_ft_s779 | 779 | pass | mAP50_FL36_36cls | 0.444 | 2.369 -> 0.941 | 0.55 | map50_old=0.000, map50_new=0.615, forgetting=0.366, sec_per_epoch=97.100, peak_vram_gb=0.840 |
 | cl_b_ft_s780 | 780 | pass | mAP50_FL36_36cls | 0.470 | 2.276 -> 0.918 | 0.58 | map50_old=0.000, map50_new=0.651, forgetting=0.434, sec_per_epoch=102.400, peak_vram_gb=0.840 |
+| cl_b_ft_s781 | 781 | pass | mAP50_FL36_36cls | 0.438 | 2.378 -> 0.933 | 0.57 | map50_old=0.000, map50_new=0.607, forgetting=0.434, sec_per_epoch=101.000, peak_vram_gb=0.840 |
+| cl_b_ft_s782 | 782 | pass | mAP50_FL36_36cls | 0.460 | 2.446 -> 0.866 | 0.57 | map50_old=0.000, map50_new=0.637, forgetting=0.483, sec_per_epoch=101.200, peak_vram_gb=0.840 |
 
 S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x the first 10 % (1.05 for a fine-tune that starts from a converged model, 0.95-1.0 for adaptation); value >= the job's minimum (stored in `results/<run>/result.json`). `loss.jsonl` holds every step.
 
@@ -65,5 +71,5 @@ Environment of the results: RTX 4070 Laptop 8 GB, Ubuntu, PyTorch 2.5.1 + CUDA 1
 ## Limitations
 
 - S level: one seed per row, no hyper-parameter search, short schedules (CenterNet 30 epochs; official 140).
-- FL36 is synthetic and controlled; nothing here is a robot, Jetson or driving-stack result.
+- The data are small and controlled; nothing here is a robot, Jetson or driving-stack result.
 - Laptop GPU numbers (time, memory) are for reference only.
