@@ -1,0 +1,47 @@
+{
+  "model": "p2x_pnn_s788",
+  "group": "CL",
+  "stage": "S-train",
+  "metric": "mAP50_FL36_36cls",
+  "value": 0.3647156857902089,
+  "baseline": 0.0,
+  "criteria": {
+    "loss_drop": 0.8,
+    "metric_min": 0.05
+  },
+  "status": "ok",
+  "reason": "",
+  "start": "2026-12-27 01:38:18",
+  "extra": {
+    "method": "pnn",
+    "args": {
+      "method": "pnn",
+      "name": "p2x_pnn_s788",
+      "epochs": 20,
+      "lr": 0.0001,
+      "img": 608,
+      "bs": 2,
+      "accum": 4,
+      "eval_bs": 4,
+      "workers": 4,
+      "init": "~/Phase2/results/cl_a_fashion_s788/model.pth",
+      "pbn_images": 1600,
+      "method_extra": "pnn"
+    },
+    "params_total": 29217138,
+    "params_trainable": 14782649,
+    "train_min": 46.1,
+    "sec_per_epoch": 138.2,
+    "map50_old_after_A": 0.43720109303630866,
+    "map50_old": 0.43708032519029344,
+    "map50_new": 0.3368831321747919,
+    "forgetting": 0.0001,
+    "peak_vram_gb": 1.23,
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+  },
+  "first10_loss": 13.067201347264927,
+  "last10_loss": 1.317681595814065,
+  "steps": 40960,
+  "gpu_h": 0.782,
+  "end": "2026-12-27 02:25:13"
+}
